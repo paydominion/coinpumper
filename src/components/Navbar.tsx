@@ -1,5 +1,7 @@
 import { useState } from 'react';
 import { Menu, RotateCcw, X } from 'lucide-react';
+import { SOCIAL_LINKS } from '../config/socials';
+import { SocialIcon } from './SocialIcons';
 
 interface NavbarProps {
   onOpenAccess: (source?: string) => void;
@@ -37,8 +39,9 @@ export function BrandMark({ className = 'size-6' }: { className?: string }) {
 
 const NAV_LINKS = [
   { label: 'Tools', href: '#tools' },
+  { label: '$VLT55 Coin', href: '#token' },
   { label: 'Pump Stack', href: '#explorer' },
-  { label: 'Pricing', href: '#pricing' },
+  { label: 'Connect', href: '#connect' },
 ];
 
 export function Navbar({ onOpenAccess, onReplayLoader }: NavbarProps) {
@@ -84,8 +87,23 @@ export function Navbar({ onOpenAccess, onReplayLoader }: NavbarProps) {
             ))}
           </nav>
 
-          {/* Right: Actions */}
-          <div className="flex flex-1 items-center justify-end gap-2">
+          {/* Right: Socials + Actions */}
+          <div className="flex flex-1 items-center justify-end gap-1.5 sm:gap-2">
+            <div className="hidden items-center gap-0.5 border-r border-ink/[0.1] pr-2 lg:flex">
+              {SOCIAL_LINKS.map((s) => (
+                <a
+                  key={s.id}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  title={s.description}
+                  aria-label={s.label}
+                  className="flex size-8 items-center justify-center rounded-full text-ink/60 transition-colors hover:bg-ink/[0.06] hover:text-ink"
+                >
+                  <SocialIcon id={s.id} className="size-3.5" />
+                </a>
+              ))}
+            </div>
             {onReplayLoader && (
               <button
                 type="button"
@@ -99,17 +117,10 @@ export function Navbar({ onOpenAccess, onReplayLoader }: NavbarProps) {
             )}
             <button
               type="button"
-              onClick={() => onOpenAccess('Log in')}
-              className="hidden cursor-pointer rounded-full px-3.5 py-1.5 text-[13px] font-medium text-ink/70 transition-colors hover:bg-ink/[0.06] hover:text-ink lg:block"
-            >
-              Log in
-            </button>
-            <button
-              type="button"
               onClick={() => onOpenAccess('Header CTA')}
               className="cursor-pointer rounded-full bg-pump-btn px-4 py-1.5 text-[13px] font-semibold text-pump-ink transition-colors hover:bg-pump-hover"
             >
-              Start pumping
+              Launch app
             </button>
 
             <button
@@ -138,26 +149,37 @@ export function Navbar({ onOpenAccess, onReplayLoader }: NavbarProps) {
               </a>
             ))}
           </div>
-          <div className="mt-auto flex gap-2.5 border-t border-ink/[0.08] pt-4">
-            <button
-              type="button"
-              onClick={() => {
-                setMobileOpen(false);
-                onOpenAccess('Mobile Log in');
-              }}
-              className="flex-1 cursor-pointer rounded-full border border-ink/[0.14] py-2.5 text-[13px] font-medium text-ink/80"
-            >
-              Log in
-            </button>
+
+          <div className="mt-6 border-t border-ink/[0.08] pt-5">
+            <p className="px-2 font-mono-tech text-[10.5px] uppercase tracking-[0.14em] text-ink/45">
+              Community &amp; Channels
+            </p>
+            <div className="mt-2.5 grid grid-cols-1 gap-2">
+              {SOCIAL_LINKS.map((s) => (
+                <a
+                  key={s.id}
+                  href={s.href}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  onClick={() => setMobileOpen(false)}
+                  className="flex items-center gap-3 rounded-lg border border-ink/[0.09] bg-panel px-3.5 py-2.5 text-[14px] font-medium text-ink/85 transition-colors hover:border-pump/50 hover:text-ink"
+                >
+                  <SocialIcon id={s.id} className="size-4 shrink-0 text-ink/80" />
+                  <span>{s.label}</span>
+                </a>
+              ))}
+            </div>
+          </div>
+          <div className="mt-auto border-t border-ink/[0.08] pt-4">
             <button
               type="button"
               onClick={() => {
                 setMobileOpen(false);
                 onOpenAccess('Mobile CTA');
               }}
-              className="flex-1 cursor-pointer rounded-full bg-pump-btn py-2.5 text-[13px] font-semibold text-pump-ink"
+              className="w-full cursor-pointer rounded-full bg-pump-btn py-2.5 text-[13px] font-semibold text-pump-ink"
             >
-              Start pumping
+              Launch app
             </button>
           </div>
         </div>

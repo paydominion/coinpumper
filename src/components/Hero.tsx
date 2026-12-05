@@ -1,6 +1,7 @@
 import { useEffect, useState } from 'react';
 import { ArrowRight, Flame, Zap } from 'lucide-react';
 import { PUMP_COINS, EXTRA_TRENDING_COINS } from '../data/pumpfunData';
+import { UTILITY_COIN } from '../config/utilityCoin';
 import { HalftoneCurrentBg } from './HalftoneCurrentBg';
 
 interface HeroProps {
@@ -161,7 +162,7 @@ export function Hero({ onOpenAccess }: HeroProps) {
           <span className="truncate font-mono-tech text-[10px] uppercase tracking-[0.09em] text-ink/80 sm:text-[11px] sm:tracking-[0.14em]">
             {pumping
               ? `IGNITION ACTIVE · ${multiplier.toFixed(1)}× MOMENTUM`
-              : 'TRUSTED GROWTH ENGINE FOR PUMP.FUN'}
+              : '100% FREE GROWTH ENGINE FOR PUMP.FUN'}
           </span>
         </div>
 
@@ -264,10 +265,34 @@ export function Hero({ onOpenAccess }: HeroProps) {
           </span>
         </div>
 
-        {/* Quiet compatibility line */}
-        <p className="mt-8 font-mono-tech text-[11px] leading-relaxed tracking-[0.04em] text-ink/45 sm:mt-11 sm:text-[11.5px] sm:tracking-[0.06em]">
-          Works with pump.fun · Raydium · Telegram · X · Discord · Zero wallet custody
-        </p>
+        {/* Quiet compatibility line + Official Utility Coin anchor */}
+        <div className="mt-8 flex flex-col items-center gap-3.5 sm:mt-10">
+          <a
+            href="#token"
+            className="group inline-flex max-w-full items-center gap-2.5 rounded-full border border-amber/30 bg-card/90 py-1.5 pl-1.5 pr-3.5 text-left backdrop-blur-sm transition-colors hover:border-amber/60 hover:bg-card"
+          >
+            <img
+              src={UTILITY_COIN.logo}
+              alt={`${UTILITY_COIN.name} (${UTILITY_COIN.ticker})`}
+              className="size-6 shrink-0 rounded-full border border-amber/60 object-cover"
+            />
+            <span className="truncate font-mono-tech text-[11px] text-ink/85 sm:text-[11.5px]">
+              Utility Coin:{' '}
+              <strong className="font-semibold text-amber">
+                {UTILITY_COIN.name} ({UTILITY_COIN.ticker})
+              </strong>
+              <span className="hidden text-ink/50 sm:inline">
+                {' '}
+                · Live chart &amp; info
+              </span>
+            </span>
+            <ArrowRight className="size-3.5 shrink-0 text-amber transition-transform duration-150 group-hover:translate-x-0.5" />
+          </a>
+
+          <p className="font-mono-tech text-[11px] leading-relaxed tracking-[0.04em] text-ink/45 sm:text-[11.5px] sm:tracking-[0.06em]">
+            Works with pump.fun · Raydium · Telegram · X · Discord · 100% free
+          </p>
+        </div>
       </div>
 
       {/* Single kinetic marquee of real pump.fun runners (ONLY coin strip on the page) */}

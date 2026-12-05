@@ -522,7 +522,7 @@ export function ToolsSection() {
             And much more.
           </span>
           <span className="font-mono-tech text-[12px] text-ink/50">
-            DexScreener bumps · Whale buy pings · Raid leaderboards · Zero wallet custody
+            DexScreener bumps · Whale buy pings · Raid leaderboards · 100% free forever
           </span>
         </div>
       </div>
